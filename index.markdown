@@ -23,24 +23,17 @@ The steps below (which are also comments in the code) represent how to do that i
 <script type="text/javascript"> 
 (function(){
   var initial = "private void reset(){\n" +
-    "  // Generate a random index.\n" +
     "  Random rand = new Random();\n" +
     "  int index = rand.nextInt(wordBank.length);\n" +
     "  \n" +
-    "  // Use the index to assign an element of wordBank to mysteryWord.\n" +
     "  mysteryWord = wordBank[index];\n" +
     "  \n" +
-    "  // Initialize correctGuesses to a String array with the\n" +
-    "  // same number of elements as there are letters in mysteryWord.\n" +
     "  correctGuesses = new char[mysteryWord.length()];\n" +
     "  \n" +
-    "  // Using a for-loop, set all elements of \n" +
-    "  // correctGuesses to the string &quot;_&quot;.\n" +
     "  for (int i = 0; i &lt; correctGuesses.length; i++){\n" +
     "    correctGuesses[i] = &#039;_&#039;;\n" +
     "  }\n" +
     "  \n" +
-    "  // Initialize incorrectGuesses to an empty string.\n" +
     "  incorrectGuesses = &quot;&quot;;\n" +
     "}";
   var parsonsPuzzle = new ParsonsWidget({
@@ -87,47 +80,18 @@ The steps below (which are also comments in the code) represent how to do that i
 </p> 
 <script type="text/javascript"> 
 (function(){
-  var initial = "private void reset(){\n" +
-    "  // Generate a random index.\n" +
-    "  Random rand = new Random();\n" +
-    "  int index = rand.nextInt(wordBank.length);\n" +
-    "  \n" +
-    "  // Use the index to assign an element of wordBank to mysteryWord.\n" +
-    "  mysteryWord = wordBank[index];\n" +
-    "  \n" +
-    "  // Initialize correctGuesses to a String array with the\n" +
-    "  // same number of elements as there are letters in mysteryWord.\n" +
-    "  correctGuesses = new char[mysteryWord.length()];\n" +
-    "  \n" +
-    "  // Using a for-loop, set all elements of \n" +
-    "  // correctGuesses to the string &quot;_&quot;.\n" +
-    "  for (int i = 0; i &lt; correctGuesses.length; i++){\n" +
-    "    correctGuesses[i] = &#039;_&#039;;\n" +
-    "  }\n" +
-    "  \n" +
-    "  // Initialize incorrectGuesses to an empty string.\n" +
-    "  incorrectGuesses = &quot;&quot;;\n" +
-    "}\n" +
-    "public void keyPressed(){\n" +
-    "  // If the user has guessed incorrectly the maximum\n" +
-    "  // number of times, do nothing. Otherwise...\n" +
+  var initial = "public void keyPressed(){\n" +
     "  if (getIncorrectGuessCount() &lt; 6){\n" +
-    "    // If the guess is incorrect and has not been guessed\n" +
-    "    // before, add it to the incorrect guesses string.\n" +
     "    int index = mysteryWord.indexOf(key);\n" +
     "    if (index == -1 &amp;&amp; (incorrectGuesses.indexOf(key) == -1)){\n" +
     "      incorrectGuesses = incorrectGuesses + key;\n" +
     "    } else {\n" +
-    "      // Else if the guess is correct, use a while loop\n" +
-    "      // to find each element of correctGuesses where\n" +
-    "      // the letter belongs, and replace &quot;_&quot; with the letter.\n" +
     "      while (index &lt; mysteryWord.length() &amp;&amp; index != -1){\n" +
     "        correctGuesses[index] = key;\n" +
     "        index = mysteryWord.indexOf(key, index + 1);\n" +
     "      }\n" +
     "    }\n" +
     "  }\n" +
-    " \n" +
     "}";
   var parsonsPuzzle = new ParsonsWidget({
     "sortableId": "keyPressed-sortable",
