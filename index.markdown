@@ -1,18 +1,18 @@
-# Build-A-Bear
-You will be building a customized version of Hangman. You will practice your String tracing and computational thinking skills, and you will not be required to write most of the code yourself.
+# Build-A-Bear Guide: Day 1
+You will be building a customized version of Hangman. This project focuses on String tracing and computational thinking skills, which means you will not be required to write most of the code yourself. This guide is for Day 1; the other steps are clearly stated in the template code.
 
-## reset() method: Setting up your game
-
-Say you're (A) playing Hangman with a friend (B). A needs to pick a word, write out as many dashes as there are characters, and be ready for the player (B) to start guessing. 
-
-The steps below (which are also comments in the code) represent how to do that in code. Rearrange the blocks using these steps, and make sure to indent properly!
+## Day 1
+### 1. Setting up the game (reset() method)
+The pseudocode is below. Rearrange the blocks using these steps, and make sure to indent properly!
 
 1. Generate a random index into the word bank.
-2. Use the index to assign an element of wordBank to mysteryWord.
+2. Use the index to assign an element of wordBank to mysteryWord. 
 4. Initialize correctGuesses to a char array with the same number of elements as there are letters in mysteryWord.
 5. Using a for-loop, set all elements of correctGuesses to the char ‘_’.
 6. Initialize incorrectGuesses to an empty string.
-  
+
+Then, type the code in its spot in the template code. 
+
 <div id="reset-sortableTrash" class="sortable-code"></div> 
 <div id="reset-sortable" class="sortable-code"></div> 
 <div style="clear:both;"></div> 
@@ -60,16 +60,15 @@ The steps below (which are also comments in the code) represent how to do that i
 })(); 
 </script>
 
-## keyPressed() method: B plays the game!
-This method contains everything that happens when B guesses. What happens in plain English?
-* B guesses.
-* A keeps track of the incorrect guesses. They must also keep track of how many guesses are incorrect; after 6 guesses (it can be any number you choose), B doesn't have any guesses left over.
-* If it's the correct guess, we fill in the blanks with that guess.
+## 2. Making sure someone can play the game! (keyPressed() method)
 
-The steps below (which are also comments in the code) represent how to do that in code. Rearrange the blocks using these steps, and make sure to indent properly!
+The pseudocode is below. Rearrange the blocks using these steps, and make sure to indent properly!
+
 1. If the user has guessed the maximum number of times incorrectly, do nothing.
 2. Otherwise... If the guess is incorrect and has not been guessed before, add it to the incorrect guesses string.
 3. Else if the guess is correct, use a while loop to find each element of correctGuesses where the letter belongs, and replace ‘_’ with the letter.
+
+Then, type the code in its spot in the template code. Then, uncomment the three lines as instructed.
 
 <div id="keyPressed-sortableTrash" class="sortable-code"></div> 
 <div id="keyPressed-sortable" class="sortable-code"></div> 
@@ -117,7 +116,5 @@ The steps below (which are also comments in the code) represent how to do that i
 })(); 
 </script>
 
-## getIncorrectGuessCount() method
-
-## Display the gameplay (display the incorrect and correct guesses, draw the person, indicate when they've lost or won).
-
+## 3. Count the number of incorrect guesses (getIncorrectGuessCount())
+Read the to-do in the code :)
